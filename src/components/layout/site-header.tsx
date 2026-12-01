@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
+import { BrandMark } from "@/components/layout/brand-mark";
 import { cn } from "@/lib/utils";
 
 const links = [
@@ -12,30 +13,6 @@ const links = [
   { href: "/stays", label: "Stays" },
   { href: "/gallery", label: "Gallery" },
 ];
-
-function ElephantMark({ className }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 64 40"
-      fill="none"
-      aria-hidden
-      className={cn("text-foreground", className)}
-    >
-      <path
-        d="M8 28c2-10 10-18 22-18 8 0 14 3 18 8 2 2 5 3 8 2v6c-4 1-7 0-9-2-3 5-9 8-17 8-10 0-18-5-20-12z"
-        fill="currentColor"
-        opacity="0.92"
-      />
-      <path
-        d="M48 20c4 1 7 4 8 8"
-        stroke="currentColor"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-      />
-      <circle cx="26" cy="18" r="1.6" fill="#0a0908" />
-    </svg>
-  );
-}
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/";
@@ -58,11 +35,9 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
     >
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between gap-4">
-          <Link href="/" className="group flex shrink-0 items-center gap-2">
-            <ElephantMark className="h-5 w-8 transition group-hover:text-primary" />
-            <span className="type-card text-lg sm:text-xl">
-              Lisa Safaris
-            </span>
+          <Link href="/" className="group flex shrink-0 items-center gap-2.5">
+            <BrandMark className="size-8 transition group-hover:text-primary" />
+            <span className="type-card text-lg sm:text-xl">Lisa Safaris</span>
           </Link>
 
           <Link

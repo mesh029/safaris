@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { BrandMark } from "@/components/layout/brand-mark";
 
 const columns = [
   {
@@ -24,9 +25,10 @@ export function SiteFooter() {
     <footer className="border-t border-white/10 bg-dusk">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:grid-cols-[1.4fr_1fr_1fr] lg:px-8">
         <div>
-          <p className="type-card">
-            Lisa Safaris
-          </p>
+          <div className="flex items-center gap-2.5">
+            <BrandMark className="size-8 text-primary" />
+            <p className="type-card">Lisa Safaris</p>
+          </div>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">
             Hosted Kenya safaris, from Ruma and Kisumu to the Mara, Amboseli,
             Nakuru, and Samburu. Wild days, thoughtful camps.
