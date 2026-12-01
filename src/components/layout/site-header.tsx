@@ -27,7 +27,7 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
   return (
     <header
       className={cn(
-        "absolute inset-x-0 top-0 z-50 overflow-x-clip",
+        "absolute inset-x-0 top-0 z-50",
         onHero
           ? "bg-transparent"
           : "border-b border-white/10 bg-background/70 backdrop-blur-md",
@@ -60,51 +60,34 @@ export function SiteHeader({ transparent = false }: { transparent?: boolean }) {
           </Link>
         </div>
 
-        <div className="relative min-w-0">
-          <div
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute inset-y-0 left-0 z-10 w-6 bg-gradient-to-r to-transparent",
-              onHero ? "from-black/50" : "from-background/90",
-            )}
-          />
-          <div
-            aria-hidden
-            className={cn(
-              "pointer-events-none absolute inset-y-0 right-0 z-10 w-8 bg-gradient-to-l to-transparent",
-              onHero ? "from-black/50" : "from-background/90",
-            )}
-          />
-
-          <nav
-            aria-label="Primary"
-            className="flex w-full min-w-0 snap-x snap-mandatory items-center gap-x-4 overflow-x-auto overscroll-x-contain pb-0.5 scrollbar-none sm:gap-x-5 lg:justify-center lg:overflow-visible"
-          >
-            {links.map((link) => {
-              const active = isActive(pathname, link.href);
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
+        <nav
+          aria-label="Primary"
+          className="-mx-4 flex min-w-0 items-center gap-x-4 overflow-x-auto overscroll-x-contain px-4 scrollbar-none sm:-mx-0 sm:gap-x-5 sm:overflow-visible sm:px-0 lg:justify-center"
+        >
+          {links.map((link) => {
+            const active = isActive(pathname, link.href);
+            return (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={cn(
+                  "type-nav relative shrink-0 pb-1 transition",
+                  active
+                    ? "text-primary"
+                    : "text-foreground/70 hover:text-foreground",
+                )}
+              >
+                {link.label}
+                <span
                   className={cn(
-                    "type-nav relative shrink-0 snap-start pb-1 transition first:pl-1 last:pr-4",
-                    active
-                      ? "text-primary"
-                      : "text-foreground/70 hover:text-foreground",
+                    "absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-300",
+                    active ? "scale-x-100" : "scale-x-0",
                   )}
-                >
-                  {link.label}
-                  <span
-                    className={cn(
-                      "absolute inset-x-0 -bottom-0.5 h-px origin-left bg-primary transition-transform duration-300",
-                      active ? "scale-x-100" : "scale-x-0",
-                    )}
-                  />
-                </Link>
-              );
-            })}
-          </nav>
-        </div>
+                />
+              </Link>
+            );
+          })}
+        </nav>
       </div>
     </header>
   );
