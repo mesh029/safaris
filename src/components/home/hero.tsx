@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight } from "lucide-react";
 import { destinations } from "@/lib/data";
 import { cn } from "@/lib/utils";
 
@@ -28,7 +28,6 @@ export function HomeHero() {
             )}
           />
         ))}
-        {/* Soft blend - keep the photo dominant */}
         <div className="absolute inset-0 bg-gradient-to-t from-background via-black/20 to-black/25" />
         <div className="absolute inset-0 bg-gradient-to-r from-black/40 via-transparent to-transparent" />
       </div>
@@ -52,39 +51,50 @@ export function HomeHero() {
             journey.
           </p>
 
-          <div className="fade-up-delay-2 mt-8 flex flex-wrap items-center gap-3">
-            <Button render={<Link href="/enquire" />} size="lg">
+          <div className="fade-up-delay-2 mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Link
+              href="/enquire"
+              className="type-nav group inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-white backdrop-blur-md transition hover:border-white/40 hover:bg-white/15"
+            >
+              <span className="size-1.5 rounded-full bg-primary shadow-[0_0_10px_rgb(196_120_58/0.8)]" />
               Plan your safari
-            </Button>
-            <Button
-              variant="outline"
-              size="lg"
-              render={<Link href={`/destinations/${current.slug}`} />}
-              className="border-white/30 bg-transparent text-white hover:bg-white/10"
+              <ArrowUpRight className="size-3.5 opacity-70 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:opacity-100" />
+            </Link>
+            <Link
+              href={`/destinations/${current.slug}`}
+              className="type-nav inline-flex items-center gap-1.5 text-white/75 transition hover:text-white"
             >
               Explore {current.name}
-            </Button>
+              <span aria-hidden>→</span>
+            </Link>
           </div>
 
-          <div className="mt-12 flex flex-wrap items-end justify-between gap-4 border-t border-white/15 pt-5">
-            <p className="type-meta max-w-xs text-white/55">
-              Ruma, Kisumu, Mara, Amboseli, Nakuru and Samburu, hosted across
-              Kenya.
-            </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-2">
+          <div className="mt-12 border-t border-white/15 pt-5">
+            <p className="type-eyebrow text-white/45">Destinations</p>
+            <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
               {destinations.map((d, i) => (
                 <button
                   key={d.slug}
                   type="button"
                   onClick={() => setActive(i)}
                   className={cn(
-                    "type-nav transition",
+                    "border px-3 py-3 text-left transition",
                     i === active
-                      ? "text-primary"
-                      : "text-white/50 hover:text-white",
+                      ? "border-primary/50 bg-primary/15"
+                      : "border-white/12 bg-black/25 hover:border-white/25 hover:bg-black/40",
                   )}
                 >
-                  {d.name}
+                  <p
+                    className={cn(
+                      "type-eyebrow",
+                      i === active ? "text-primary" : "text-sand",
+                    )}
+                  >
+                    {d.region.split("·")[0]?.trim()}
+                  </p>
+                  <p className="type-card mt-1 text-base text-white sm:text-lg">
+                    {d.name}
+                  </p>
                 </button>
               ))}
             </div>
